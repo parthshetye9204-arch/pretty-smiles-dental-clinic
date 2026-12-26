@@ -1,0 +1,407 @@
+
+/* =========================================
+   PRETTY SMILES DENTAL CLINIC
+   Main JavaScript
+========================================= */
+
+
+/* -----------------------------------------
+   1. WHATSAPP CONFIGURATION
+
+   Change this number whenever required.
+
+   Format:
+   Country code + mobile number
+   No spaces, + signs or special characters.
+
+   Current number:
+   India: 91
+   Clinic: 7276158151
+----------------------------------------- */
+
+const WHATSAPP_NUMBER = "917276158151";
+
+
+/* -----------------------------------------
+   2. MOBILE NAVIGATION
+----------------------------------------- */
+
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+
+if (menuToggle && navMenu) {
+
+  menuToggle.addEventListener("click", () => {
+
+    const isOpen = navMenu.classList.toggle("active");
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+
+  });
+
+  // Close menu when a navigation link is clicked.
+
+  document.querySelectorAll(".nav-link, .nav-cta").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+      navMenu.classList.remove("active");
+
+      menuToggle.setAttribute("aria-expanded", "false");
+
+      menuToggle.setAttribute(
+        "aria-label",
+        "Open navigation menu"
+      );
+
+    });
+
+  });
+
+  // Close menu when Escape is pressed.
+
+  document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+
+      navMenu.classList.remove("active");
+
+      menuToggle.setAttribute("aria-expanded", "false");
+
+      menuToggle.setAttribute(
+        "aria-label",
+        "Open navigation menu"
+      );
+
+    }
+
+  });
+
+}
+
+
+/* -----------------------------------------
+   3. FAQ ACCORDION
+
+   Only one FAQ opens at a time.
+----------------------------------------- */
+
+const faqItems = document.querySelectorAll(".faq-item");
+
+faqItems.forEach(item => {
+
+  item.addEventListener("toggle", () => {
+
+    if (item.open) {
+
+      faqItems.forEach(otherItem => {
+
+        if (otherItem !== item) {
+          otherItem.open = false;
+        }
+
+      });
+
+    }
+
+  });
+
+});
+
+
+/* -----------------------------------------
+   4. SCROLL ANIMATIONS
+----------------------------------------- */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+if ("IntersectionObserver" in window && !prefersReducedMotion) {
+
+  const observer = new IntersectionObserver((entries, observerInstance) => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("visible");
+
+        observerInstance.unobserve(entry.target);
+
+      }
+
+    });
+
+  }, {
+    threshold: 0.12
+  });
+
+  revealElements.forEach(element => {
+    observer.observe(element);
+  });
+
+} else {
+
+  revealElements.forEach(element => {
+    element.classList.add("visible");
+  });
+
+}
+
+
+/* -----------------------------------------
+   5. AUTOMATIC COPYRIGHT YEAR
+----------------------------------------- */
+
+const currentYear = document.getElementById("currentYear");
+
+if (currentYear) {
+  currentYear.textContent = new Date().getFullYear();
+}
+
+
+/* -----------------------------------------
+   6. WHATSAPP CONTACT LINKS
+
+   Uses the same editable number.
+----------------------------------------- */
+
+document.querySelectorAll("[data-whatsapp-link]").forEach(link => {
+
+  link.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+
+});
+
+
+/* -----------------------------------------
+   7. APPOINTMENT FORM
+
+   No backend.
+   No database.
+   No form storage.
+
+   Information is placed into a WhatsApp
+   message only after the visitor submits.
+----------------------------------------- */
+
+const appointmentForm = document.getElementById("appointmentForm");
+
+const formStatus = document.getElementById("formStatus");
+
+
+if (appointmentForm) {
+
+  appointmentForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    // Get form values.
+
+    const fullName = document.getElementById("fullName").value.trim();
+
+    const mobile = document.getElementById("mobile").value.trim();
+
+    const service = document.getElementById("service").value;
+
+    const date = document.getElementById("date").value;
+
+    const message = document.getElementById("message").value.trim();
+
+
+    // Required field validation.
+
+    if (!fullName || !mobile) {
+
+      showFormStatus(
+        "Please enter your name and mobile number.",
+        true
+      );
+
+      return;
+
+    }
+
+
+    // Name validation.
+
+    if (fullName.length < 2) {
+
+      showFormStatus(
+        "Please enter a valid full name.",
+        true
+      );
+
+      return;
+
+    }
+
+
+    // Mobile number validation.
+    // Allows digits, spaces, brackets, hyphens and
+    // an optional leading + sign.
+
+    const mobilePattern = /^\+?[0-9\s()-]{8,20}$/;
+
+    if (!mobilePattern.test(mobile)) {
+
+      showFormStatus(
+        "Please enter a valid mobile number.",
+        true
+      );
+
+      return;
+
+    }
+
+
+    // Prevent a past appointment date.
+
+    if (date) {
+
+      const selectedDate = new Date(date + "T00:00:00");
+
+      const today = new Date();
+
+      today.setHours(0, 0, 0, 0);
+
+      if (
+        Number.isNaN(selectedDate.getTime()) ||
+        selectedDate < today
+      ) {
+
+        showFormStatus(
+          "Please select today or a future appointment date.",
+          true
+        );
+
+        return;
+
+      }
+
+    }
+
+
+    // Format date for WhatsApp.
+
+    let formattedDate = "Not specified";
+
+    if (date) {
+
+      const dateParts = date.split("-");
+
+      if (dateParts.length === 3) {
+
+        formattedDate =
+          `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
+
+      }
+
+    }
+
+
+    // Create WhatsApp message.
+
+    const whatsappMessage =
+
+`Hello Pretty Smiles Dental Clinic!
+
+I would like to enquire about an appointment.
+
+Patient Details:
+Name: ${fullName}
+Mobile Number: ${mobile}
+
+Dental Service:
+${service || "Not specified"}
+
+Preferred Appointment Date:
+${formattedDate}
+
+Additional Message:
+${message || "No additional message"}
+
+Thank you.`;
+
+
+    // Properly encode the entire message.
+    // encodeURIComponent handles spaces, newlines,
+    // punctuation and special characters.
+
+    const encodedMessage = encodeURIComponent(whatsappMessage);
+
+
+    // Construct official WhatsApp Click-to-Chat URL.
+
+    const whatsappURL =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+
+    // Open WhatsApp in a new tab.
+    // This action is directly triggered by the user's
+    // form submission, avoiding unnecessary async steps.
+
+    const whatsappWindow = window.open(
+    whatsappURL,
+    "_blank"
+    );
+
+    if (whatsappWindow) {
+
+    whatsappWindow.opener = null;
+
+    showFormStatus(
+        "WhatsApp has been opened with your enquiry. Please press Send to submit it.",
+        false
+    );
+
+    } else {
+
+    window.location.assign(whatsappURL);
+
+    }
+
+
+    // If the browser blocks the new tab, fall back
+    // to navigating to WhatsApp in the current tab.
+
+    if (!whatsappWindow) {
+
+      window.location.assign(whatsappURL);
+
+    } else {
+
+      showFormStatus(
+        "WhatsApp has been opened with your enquiry. Please press Send to submit it.",
+        false
+      );
+
+    }
+
+  });
+
+}
+
+
+/* -----------------------------------------
+   8. FORM STATUS MESSAGE
+----------------------------------------- */
+
+function showFormStatus(message, isError) {
+
+  if (!formStatus) return;
+
+  formStatus.textContent = message;
+
+  formStatus.style.color = isError
+    ? "#c13a5b"
+    : "#267a43";
+
+}
