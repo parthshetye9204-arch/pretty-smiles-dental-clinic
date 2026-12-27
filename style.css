@@ -4008,3 +4008,120 @@ button {
 }
 
 
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+.contact-card {
+  height: auto;
+  min-height: 0;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.map-container {
+  margin-top: 28px;
+  height: 280px;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 850px) {
+  .contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .contact-card {
+    padding: 22px;
+  }
+
+  .map-container {
+    height: 220px;
+  }
+}
+
+
+/* BACK TO TOP BUTTON */
+.back-to-top {
+  position: fixed;
+  right: 30px;
+  bottom: 100px;
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #702070;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+
+  box-shadow: 0 6px 20px rgba(112, 32, 112, 0.25);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+
+  transition: all 0.3s ease;
+  z-index: 999;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back-to-top svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: #203040;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(32, 48, 64, 0.2);
+}
+
+.back-to-top:focus-visible {
+  outline: 3px solid #c99ac9;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .back-to-top {
+    width: 46px;
+    height: 46px;
+    right: 18px;
+    bottom: 85px;
+  }
+}
