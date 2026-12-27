@@ -3186,3 +3186,825 @@ button {
   }
 
 }
+
+
+
+/* =====================================
+   SERVICE CARD CLICK INTERACTION
+===================================== */
+
+.service-card {
+  cursor: pointer;
+  outline: none;
+}
+
+.service-card:focus-visible {
+  outline: 3px solid #702070;
+  outline-offset: 4px;
+}
+
+.service-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  color: #702070;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 0.3s ease;
+}
+
+.service-card:hover .service-arrow,
+.service-card:focus-visible .service-arrow {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =====================================
+   SERVICE POPUP
+===================================== */
+
+.service-modal {
+  width: min(92%, 480px);
+  max-width: 480px;
+  max-height: 90vh;
+  padding: 0;
+  border: none;
+  border-radius: 22px;
+  background: #FFFFFF;
+  color: #203040;
+  box-shadow: 0 25px 90px rgba(32, 20, 40, 0.22);
+  overflow: auto;
+}
+
+.service-modal[open] {
+  animation: modal-appear 0.3s ease;
+}
+
+.service-modal::backdrop {
+  background: rgba(25, 25, 35, 0.60);
+  backdrop-filter: blur(5px);
+}
+
+@keyframes modal-appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.service-modal-content {
+  position: relative;
+  padding: 38px;
+  text-align: center;
+}
+
+/* CLOSE BUTTON */
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 17px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #F7F3F8;
+  color: #702070;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+  background: #702070;
+  color: #FFFFFF;
+  transform: rotate(90deg);
+}
+
+/* POPUP ICON */
+
+.modal-service-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
+  background: #F7F3F8;
+  color: #702070;
+  font-size: 36px;
+}
+
+/* POPUP TEXT */
+
+.modal-eyebrow {
+  display: block;
+  color: #702070;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.service-modal h2 {
+  color: #203040;
+  font-family: Georgia, serif;
+  font-size: 28px;
+  line-height: 1.3;
+  margin: 0 0 16px;
+}
+
+.modal-description {
+  color: #68717B;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0 0 22px;
+}
+
+/* INFORMATION BOX */
+
+.modal-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 23px;
+  background: #F7F3F8;
+  border-radius: 13px;
+  text-align: left;
+}
+
+.modal-info-icon {
+  color: #702070;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.modal-info p {
+  margin: 0;
+  color: #5F6872;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* WHATSAPP BUTTON */
+
+.modal-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px;
+  background: #702070;
+  border-radius: 11px;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.modal-whatsapp:hover {
+  background: #542054;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(112, 32, 112, 0.2);
+}
+
+.modal-whatsapp span {
+  transition: transform 0.3s ease;
+}
+
+.modal-whatsapp:hover span {
+  transform: translateX(5px);
+}
+
+.modal-note {
+  margin: 14px 0 0;
+  color: #92929B;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* MOBILE POPUP */
+
+@media (max-width: 550px) {
+  .service-modal {
+    width: calc(100% - 28px);
+    max-height: 85vh;
+    border-radius: 19px;
+  }
+
+  .service-modal-content {
+    padding: 32px 22px 25px;
+  }
+
+  .service-modal h2 {
+    font-size: 24px;
+  }
+
+  .modal-description {
+    font-size: 13px;
+  }
+
+  .service-arrow {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .service-modal[open] {
+    animation: none;
+  }
+
+  .service-modal *,
+  .service-card {
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================
+   PRETTY SMILES DENTAL CLINIC
+   INTERACTIVE SERVICES SECTION
+========================================== */
+
+/* SERVICES GRID */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* ==========================================
+   SERVICE CARDS
+========================================== */
+
+.service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 245px;
+  padding: 28px 24px;
+  background: #FFFFFF;
+  border: 1px solid #EEE5EF;
+  border-radius: 17px;
+  box-shadow: 0 5px 20px rgba(32, 48, 64, 0.04);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    background 0.35s ease;
+}
+
+/* Subtle top accent */
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 4px;
+  background: #702070;
+  transition: width 0.35s ease;
+}
+
+.service-card:hover::before {
+  width: 100%;
+}
+
+/* CARD HOVER */
+
+.service-card:hover {
+  transform: translateY(-9px);
+  border-color: #D8C1DC;
+  box-shadow: 0 18px 40px rgba(112, 32, 112, 0.12);
+  background: #FFFFFF;
+}
+
+.service-card:focus-visible {
+  outline: 3px solid #702070;
+  outline-offset: 4px;
+}
+
+/* SERVICE ICON */
+
+.service-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 57px;
+  height: 57px;
+  margin-bottom: 22px;
+  border-radius: 15px;
+  background: #F7F3F8;
+  color: #702070;
+  font-size: 27px;
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.service-card:hover .service-icon {
+  background: #702070;
+  color: #FFFFFF;
+  transform: rotate(-7deg) scale(1.08);
+}
+
+/* SERVICE HEADING */
+
+.service-card h3 {
+  color: #203040;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 11px;
+  transition: color 0.3s ease;
+}
+
+.service-card:hover h3 {
+  color: #702070;
+}
+
+/* SERVICE DESCRIPTION */
+
+.service-card p {
+  color: #737B84;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* LEARN MORE */
+
+.service-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 20px;
+  color: #702070;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(7px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.service-card:hover .service-arrow,
+.service-card:focus-visible .service-arrow {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ==========================================
+   CENTRED SERVICE POPUP
+========================================== */
+
+.service-modal {
+  position: fixed;
+
+  /* Exact centre positioning */
+  inset: 0;
+  margin: auto;
+
+  width: min(90%, 500px);
+  max-width: 500px;
+  max-height: 85vh;
+
+  padding: 0;
+  border: none;
+  border-radius: 22px;
+
+  background: #FFFFFF;
+  color: #203040;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  box-shadow: 0 25px 90px rgba(20, 15, 30, 0.25);
+}
+
+/* Remove default dialog outline */
+
+.service-modal:focus {
+  outline: none;
+}
+
+/* Popup opening animation */
+
+.service-modal[open] {
+  animation: serviceModalAppear 0.35s ease forwards;
+}
+
+@keyframes serviceModalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* DARK BACKGROUND OVERLAY */
+
+.service-modal::backdrop {
+  background: rgba(25, 20, 35, 0.68);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+
+/* ==========================================
+   POPUP CONTENT
+========================================== */
+
+.service-modal-content {
+  position: relative;
+  width: 100%;
+  padding: 38px;
+  text-align: center;
+}
+
+/* CLOSE BUTTON */
+
+.modal-close {
+  position: absolute;
+  top: 17px;
+  right: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #F7F3F8;
+  color: #702070;
+
+  font-size: 27px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.modal-close:hover {
+  background: #702070;
+  color: #FFFFFF;
+  transform: rotate(90deg);
+}
+
+.modal-close:focus-visible {
+  outline: 2px solid #702070;
+  outline-offset: 3px;
+}
+
+
+/* POPUP ICON */
+
+.modal-service-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 78px;
+  height: 78px;
+
+  margin: 0 auto 22px;
+
+  background: #F7F3F8;
+  color: #702070;
+
+  border-radius: 22px;
+
+  font-size: 37px;
+
+  transition: transform 0.3s ease;
+}
+
+.service-modal[open] .modal-service-icon {
+  animation: serviceIconAppear 0.5s ease;
+}
+
+@keyframes serviceIconAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* POPUP EYEBROW */
+
+.modal-eyebrow {
+  display: block;
+  color: #702070;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 13px;
+}
+
+
+/* POPUP TITLE */
+
+.service-modal h2 {
+  color: #203040;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  line-height: 1.3;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+
+/* POPUP DESCRIPTION */
+
+.modal-description {
+  color: #68717B;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0 0 24px;
+}
+
+
+/* ==========================================
+   POPUP INFORMATION BOX
+========================================== */
+
+.modal-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+
+  padding: 17px;
+  margin-bottom: 24px;
+
+  background: #F7F3F8;
+  border: 1px solid #EFE5F0;
+  border-radius: 13px;
+
+  text-align: left;
+}
+
+.modal-info-icon {
+  flex-shrink: 0;
+  color: #702070;
+  font-size: 23px;
+}
+
+.modal-info p {
+  margin: 0;
+  color: #5F6872;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+
+/* ==========================================
+   WHATSAPP ENQUIRY BUTTON
+========================================== */
+
+.modal-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+
+  width: 100%;
+  padding: 16px 20px;
+
+  background: #702070;
+  border: 1px solid #702070;
+  border-radius: 11px;
+
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.modal-whatsapp:hover {
+  background: #542054;
+  border-color: #542054;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(112, 32, 112, 0.2);
+}
+
+.modal-whatsapp svg {
+  flex-shrink: 0;
+}
+
+.modal-whatsapp span {
+  transition: transform 0.3s ease;
+}
+
+.modal-whatsapp:hover span {
+  transform: translateX(5px);
+}
+
+
+/* WHATSAPP NOTE */
+
+.modal-note {
+  margin: 14px 0 0;
+  color: #92929B;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 1000px) {
+
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    min-height: 235px;
+  }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .service-card {
+    min-height: 220px;
+    padding: 20px 15px;
+    border-radius: 14px;
+  }
+
+  .service-icon {
+    width: 47px;
+    height: 47px;
+    font-size: 23px;
+    margin-bottom: 16px;
+  }
+
+  .service-card h3 {
+    font-size: 14px;
+  }
+
+  .service-card p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .service-arrow {
+    opacity: 1;
+    transform: none;
+    font-size: 11px;
+    padding-top: 15px;
+  }
+
+  /* Centred mobile popup */
+
+  .service-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: calc(100% - 30px);
+    max-width: 430px;
+    max-height: 85vh;
+
+    border-radius: 19px;
+  }
+
+  .service-modal-content {
+    padding: 32px 22px 25px;
+  }
+
+  .modal-service-icon {
+    width: 65px;
+    height: 65px;
+    font-size: 31px;
+  }
+
+  .service-modal h2 {
+    font-size: 24px;
+  }
+
+  .modal-description {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .modal-info {
+    padding: 14px;
+  }
+
+  .modal-whatsapp {
+    padding: 15px;
+    font-size: 13px;
+  }
+
+}
+
+
+/* EXTRA SMALL MOBILE DEVICES */
+
+@media (max-width: 360px) {
+
+  .services-grid {
+    gap: 10px;
+  }
+
+  .service-card {
+    padding: 17px 12px;
+  }
+
+  .service-card h3 {
+    font-size: 13px;
+  }
+
+  .service-card p {
+    font-size: 11px;
+  }
+
+  .service-modal-content {
+    padding: 30px 17px 22px;
+  }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .service-card,
+  .service-card *,
+  .service-modal,
+  .service-modal *,
+  .modal-whatsapp {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
+
+

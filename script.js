@@ -547,3 +547,171 @@ if (slider && reviews.length > 0) {
   showReview(0);
   startSlider();
 }
+
+
+
+/* =====================================
+   INTERACTIVE DENTAL SERVICE POPUPS
+===================================== */
+
+// Clinic WhatsApp number
+const SERVICE_WHATSAPP_NUMBER = "917276158151";
+
+// Service information
+const dentalServices = {
+
+  general: {
+    title: "General Dentistry",
+    icon: "✦",
+    description:
+      "General dentistry focuses on maintaining your oral health. A dental consultation can help identify concerns, assess your teeth and gums, and discuss suitable dental care options."
+  },
+
+  cleaning: {
+    title: "Teeth Cleaning",
+    icon: "◇",
+    description:
+      "Professional teeth cleaning helps remove plaque and hardened deposits from teeth. Ask the dentist whether professional cleaning is appropriate for your oral health needs."
+  },
+
+  whitening: {
+    title: "Teeth Whitening",
+    icon: "☼",
+    description:
+      "Teeth whitening involves procedures intended to improve the appearance of discoloured teeth. A dental consultation can help determine suitable options and whether whitening is appropriate."
+  },
+
+  "root-canal": {
+    title: "Root Canal Treatment",
+    icon: "⌁",
+    description:
+      "Root canal treatment addresses problems affecting the soft tissue inside a tooth. The dentist can assess your symptoms and explain whether this treatment may be appropriate."
+  },
+
+  fillings: {
+    title: "Dental Fillings",
+    icon: "＋",
+    description:
+      "Dental fillings are used to restore teeth affected by cavities or certain types of damage. Your dentist can discuss suitable restoration options based on your dental condition."
+  },
+
+  braces: {
+    title: "Braces & Aligners",
+    icon: "⌘",
+    description:
+      "Braces and clear aligners are options used to address teeth alignment concerns. A dental assessment can help determine which options may be suitable for your needs."
+  },
+
+  cosmetic: {
+    title: "Cosmetic Dentistry",
+    icon: "♡",
+    description:
+      "Cosmetic dentistry focuses on improving the appearance of your smile. Discuss your smile-related concerns with the dentist to understand possible treatment options."
+  },
+
+  implants: {
+    title: "Dental Implants",
+    icon: "◎",
+    description:
+      "Dental implants are one option for replacing missing teeth. A professional dental assessment is necessary to determine suitability and discuss possible treatment options."
+  }
+
+};
+
+
+// Get popup elements
+const serviceModal = document.getElementById("serviceModal");
+const modalIcon = document.getElementById("modalIcon");
+const modalTitle = document.getElementById("modalTitle");
+const modalDescription = document.getElementById("modalDescription");
+const modalWhatsapp = document.getElementById("modalWhatsapp");
+const modalClose = document.querySelector(".modal-close");
+
+
+// Open popup
+function openServiceModal(serviceKey) {
+
+  const service = dentalServices[serviceKey];
+
+  if (!service || !serviceModal) return;
+
+  modalIcon.textContent = service.icon;
+  modalTitle.textContent = service.title;
+  modalDescription.textContent = service.description;
+
+  // Generate WhatsApp enquiry
+  const message =
+    `Hello Pretty Smiles Dental Clinic,\n\n` +
+    `I would like to enquire about: ${service.title}.\n\n` +
+    `Please share more information about this service.\n\n` +
+    `Thank you.`;
+
+  const whatsappURL =
+    `https://wa.me/${SERVICE_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+  modalWhatsapp.href = whatsappURL;
+
+  // Open popup
+  if (!serviceModal.open) {
+    serviceModal.showModal();
+  }
+}
+
+
+// Close popup
+function closeServiceModal() {
+  if (serviceModal && serviceModal.open) {
+    serviceModal.close();
+  }
+}
+
+
+// Attach click and keyboard events to cards
+document.querySelectorAll(".service-card[data-service]").forEach(card => {
+
+  card.setAttribute("role", "button");
+  card.setAttribute("tabindex", "0");
+
+  const serviceKey = card.dataset.service;
+
+  card.setAttribute(
+    "aria-label",
+    `Learn more about ${dentalServices[serviceKey]?.title || "dental service"}`
+  );
+
+  card.addEventListener("click", () => {
+    openServiceModal(serviceKey);
+  });
+
+  card.addEventListener("keydown", event => {
+
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openServiceModal(serviceKey);
+    }
+
+  });
+
+});
+
+
+// Close using X button
+if (modalClose) {
+  modalClose.addEventListener("click", closeServiceModal);
+}
+
+
+// Close by clicking outside popup
+if (serviceModal) {
+
+  serviceModal.addEventListener("click", event => {
+
+    if (event.target === serviceModal) {
+      closeServiceModal();
+    }
+
+  });
+
+}
+
+

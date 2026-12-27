@@ -380,64 +380,117 @@
             Please confirm service availability with the clinic.
           </p>
         </div>        
-          <div class="services-grid">
+          
+<div class="services-grid">
 
-            <article class="service-card reveal">
-              <div class="service-icon">✦</div>
-              <h3>General Dentistry</h3>
-              <p>General dental consultation and oral healthcare.</p>
-              <span class="service-arrow">↗</span>
-            </article>
+  <article class="service-card reveal" data-service="general">
+    <div class="service-icon">✦</div>
+    <h3>General Dentistry</h3>
+    <p>General dental consultation and oral healthcare.</p>
+    <span class="service-arrow">Learn More ↗</span>
+  </article>
 
-            <article class="service-card reveal">
-              <div class="service-icon">◇</div>
-              <h3>Teeth Cleaning</h3>
-              <p>Enquire about professional dental cleaning.</p>
-              <span class="service-arrow">↗</span>
-            </article>
+  <article class="service-card reveal" data-service="cleaning">
+    <div class="service-icon">◇</div>
+    <h3>Teeth Cleaning</h3>
+    <p>Enquire about professional dental cleaning.</p>
+    <span class="service-arrow">Learn More ↗</span>
+  </article>
 
-            <article class="service-card reveal">
-              <div class="service-icon">☼</div>
-              <h3>Teeth Whitening</h3>
-              <p>Discuss options for improving tooth appearance.</p>
-              <span class="service-arrow">↗</span>
-            </article>
+  <article class="service-card reveal" data-service="whitening">
+    <div class="service-icon">☼</div>
+    <h3>Teeth Whitening</h3>
+    <p>Discuss options for improving tooth appearance.</p>
+    <span class="service-arrow">Learn More ↗</span>
+  </article>
 
-            <article class="service-card reveal">
-              <div class="service-icon">⌁</div>
-              <h3>Root Canal Treatment</h3>
-              <p>Enquire about treatment for affected teeth.</p>
-              <span class="service-arrow">↗</span>
-            </article>
+  <article class="service-card reveal" data-service="root-canal">
+    <div class="service-icon">⌁</div>
+    <h3>Root Canal Treatment</h3>
+    <p>Enquire about treatment for affected teeth.</p>
+    <span class="service-arrow">Learn More ↗</span>
+  </article>
 
-            <article class="service-card reveal">
-              <div class="service-icon">＋</div>
-              <h3>Dental Fillings</h3>
-              <p>Ask about dental restoration options.</p>
-              <span class="service-arrow">↗</span>
-            </article>
+  <article class="service-card reveal" data-service="fillings">
+    <div class="service-icon">＋</div>
+    <h3>Dental Fillings</h3>
+    <p>Ask about dental restoration options.</p>
+    <span class="service-arrow">Learn More ↗</span>
+  </article>
 
-            <article class="service-card reveal">
-              <div class="service-icon">⌘</div>
-              <h3>Braces & Aligners</h3>
-              <p>Enquire about teeth alignment options.</p>
-              <span class="service-arrow">↗</span>
-            </article>
+  <article class="service-card reveal" data-service="braces">
+    <div class="service-icon">⌘</div>
+    <h3>Braces & Aligners</h3>
+    <p>Enquire about teeth alignment options.</p>
+    <span class="service-arrow">Learn More ↗</span>
+  </article>
 
-            <article class="service-card reveal">
-              <div class="service-icon">♡</div>
-              <h3>Cosmetic Dentistry</h3>
-              <p>Discuss dental appearance and smile-related concerns.</p>
-              <span class="service-arrow">↗</span>
-            </article>
+  <article class="service-card reveal" data-service="cosmetic">
+    <div class="service-icon">♡</div>
+    <h3>Cosmetic Dentistry</h3>
+    <p>Discuss dental appearance and smile-related concerns.</p>
+    <span class="service-arrow">Learn More ↗</span>
+  </article>
 
-            <article class="service-card reveal">
-              <div class="service-icon">◎</div>
-              <h3>Dental Implants</h3>
-              <p>Enquire about tooth replacement options.</p>
-              <span class="service-arrow">↗</span>
-            </article>
-          </div>
+  <article class="service-card reveal" data-service="implants">
+    <div class="service-icon">◎</div>
+    <h3>Dental Implants</h3>
+    <p>Enquire about tooth replacement options.</p>
+    <span class="service-arrow">Learn More ↗</span>
+  </article>
+
+</div>
+
+
+<!-- SERVICE DETAILS POPUP -->
+<dialog class="service-modal" id="serviceModal"
+        aria-labelledby="modalTitle">
+
+  <div class="service-modal-content">
+
+    <button class="modal-close"
+            type="button"
+            aria-label="Close popup">
+      &times;
+    </button>
+
+    <div class="modal-service-icon" id="modalIcon">✦</div>
+
+    <span class="modal-eyebrow">PRETTY SMILES DENTAL CLINIC</span>
+
+    <h2 id="modalTitle">General Dentistry</h2>
+
+    <p class="modal-description" id="modalDescription"></p>
+
+    <div class="modal-info">
+      <span class="modal-info-icon">♡</span>
+      <p>
+        Every dental concern is different. Contact our clinic
+        to discuss your needs and enquire about the service.
+      </p>
+    </div>
+
+    <a href="#" class="modal-whatsapp" id="modalWhatsapp"
+       target="_blank"
+       rel="noopener noreferrer">
+      <svg viewBox="0 0 32 32"
+           width="21"
+           height="21"
+           fill="currentColor"
+           aria-hidden="true">
+        <path d="M16.04 3C8.88 3 3.05 8.82 3.05 15.98c0 2.29.6 4.53 1.74 6.5L3 29l6.69-1.75a12.93 12.93 0 0 0 6.35 1.65h.01C23.2 28.9 29 23.08 29 15.92A12.9 12.9 0 0 0 16.04 3Zm0 23.72a10.8 10.8 0 0 1-5.5-1.5l-.4-.24-3.97 1.04 1.06-3.87-.26-.42a10.7 10.7 0 0 1-1.65-5.75c0-5.93 4.83-10.76 10.77-10.76 2.88 0 5.58 1.12 7.61 3.16a10.7 10.7 0 0 1 3.15 7.61c0 5.94-4.84 10.73-10.81 10.73Z"/>
+      </svg>
+      Enquire on WhatsApp
+      <span>→</span>
+    </a>
+
+    <p class="modal-note">
+      Your enquiry will open in WhatsApp. Please press Send.
+    </p>
+
+  </div>
+</dialog>
+
       </div>
     </section>
 
