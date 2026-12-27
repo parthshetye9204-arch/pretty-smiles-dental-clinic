@@ -22,6 +22,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
+
+  <!-- FAVICON & BROWSER BRANDING -->
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="shortcut icon" href="/assets/logo.png">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
+  <meta name="theme-color" content="#702070">
+
   <link rel="stylesheet" href="style.css">
 
   <script type="application/ld+json">
@@ -88,72 +95,168 @@
 
   <main>
 
-    <!-- HERO SECTION -->
-    <section class="hero section" id="home">
-      <div class="container hero-grid">
+    
+<!-- HERO SECTION -->
+<section class="ps-hero" id="home">
+  <div class="container">
 
-        <div class="hero-content reveal">
+    <div class="ps-hero-grid">
 
-          <span class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            PRETTY SMILES DENTAL CLINIC
-          </span>
+      <!-- LEFT CONTENT -->
+      <div class="ps-hero-content reveal">
 
-          <h1>
-            A Healthy Smile
-            <span>Begins Here.</span>
-          </h1>
+        <span class="ps-hero-eyebrow">
+          <span class="ps-eyebrow-dot"></span>
+          PRETTY SMILES DENTAL CLINIC
+        </span>
 
-          <p class="hero-description">
-            Your smile deserves gentle care and attention.
-            Experience personalized dental care at
-            Pretty Smiles Dental Clinic.
-          </p>
+        <h1>
+          A Healthy Smile
+          <span>Begins Here</span>
+        </h1>
 
-          <div class="hero-actions">
-            <a href="#appointment" class="btn btn-primary">
-              Book an Appointment
-              <span aria-hidden="true">→</span>
-            </a>
+        <p class="ps-hero-description">
+          Your smile deserves gentle care and attention.
+          Experience personalized dental care at
+          Pretty Smiles Dental Clinic.
+        </p>
 
-            <a href="#services" class="btn btn-outline">
-              Explore Our Services
-            </a>
-          </div>
+        <!-- BUTTONS -->
+        <div class="ps-hero-buttons">
 
-          <div class="hero-note">
-            <span class="hero-note-icon">✦</span>
-            Thoughtful dental care for every smile.
-          </div>
+          <a href="#appointment" class="btn btn-primary">
+            Book Appointment <span>→</span>
+          </a>
+
+          <a href="tel:+917276158151" class="ps-call-button">
+            <span>☎</span> Call Now
+          </a>
 
         </div>
 
-        <div class="hero-visual reveal">
+        <!-- LOCATION -->
+        <a
+          href="https://maps.app.goo.gl/LRZxggsJcwLasZDx5"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ps-hero-location"
+        >
+          <span class="ps-location-icon">⌖</span>
 
-          <div class="hero-image-wrapper">
-            <img
-              src="assets/images/hero-dental.webp"
-              alt="Professional dental care environment"
-              class="hero-image"
-              onerror="this.style.display='none'; this.parentElement.classList.add('image-fallback');"
-            >
+          <span>
+            <strong>Visit Our Clinic</strong>
+            <small>
+              <b style="color: #702070;">PRETTY SMILES DENTAL CLINIC</b><br>
+              Gokul Complex, In front of Kamba Bus Stop,
+              Rees (Kamba), 410222.
+            </small>
+          </span>
 
-            <div class="hero-image-label">
-              <span class="label-icon">✦</span>
-              <div>
-                <strong>Every Smile Matters</strong>
-                <small>Your dental care journey starts here.</small>
-              </div>
-            </div>
+          <span class="ps-location-arrow">↗</span>
+        </a>
+
+      </div>
+
+
+      <!-- RIGHT SIDE PROFILE PANEL -->
+      <div class="ps-hero-visual reveal">
+
+        <div class="ps-visual-decoration ps-decoration-one"></div>
+        <div class="ps-visual-decoration ps-decoration-two"></div>
+
+        <div class="ps-profile-card">
+
+          <div class="ps-profile-top">
+            <span class="ps-profile-label">
+              MEET YOUR DENTIST
+            </span>
+
+            <span class="ps-profile-sparkle">✦</span>
           </div>
 
-          <div class="hero-decoration decoration-one"></div>
-          <div class="hero-decoration decoration-two"></div>
+          <!-- DENTIST ICON -->
+          <div class="ps-dentist-symbol">
+            <svg
+              viewBox="0 0 100 100"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M29 17C18 20 14 33 18 49C22 64 30 85 39 85C47 85 45 64 51 64C57 64 55 85 64 85C73 85 81 64 85 49C89 33 83 20 72 17C63 14 58 20 50 20C42 20 38 14 29 17Z"
+                stroke="#702070"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M34 39C39 35 44 35 49 39"
+                stroke="#702070"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <path
+                d="M51 39C56 35 61 35 66 39"
+                stroke="#702070"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <path
+                d="M40 49C46 57 55 57 61 49"
+                stroke="#702070"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
 
+          <span class="ps-profile-small-heading">
+            YOUR DENTAL CARE PARTNER
+          </span>
+
+          <h2>Dr. Pranita<br>Dattatreya Patil</h2>
+
+          <span class="ps-profile-qualification">
+            BDS, MUHS
+          </span>
+
+          <div class="ps-profile-divider"></div>
+
+          <div class="ps-registration">
+            <span>Professional Registration</span>
+            <strong>48084</strong>
+          </div>
+
+          <p class="ps-profile-description">
+            Understanding your dental concerns and
+            discussing appropriate care.
+          </p>
+
+          <a href="#appointment" class="ps-profile-link">
+            Book a Consultation <span>→</span>
+          </a>
+
+        </div>
+
+        <!-- FLOATING DECORATIVE ELEMENT -->
+        <div class="ps-floating-note">
+          <span>✦</span>
+          <div>
+            <strong>Every Smile Matters</strong>
+            <small>Your smile journey starts here.</small>
+          </div>
         </div>
 
       </div>
-    </section>
+
+    </div>
+
+
+  
+
+  </div>
+</section>
+
 
 
     
