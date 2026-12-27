@@ -2343,3 +2343,250 @@ button {
     transform: none;
   }
 }
+
+
+/* =====================================
+   PREMIUM INTERACTIVE CONTACT CARDS
+===================================== */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.contact-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  padding: 30px 24px;
+  background: #FFFFFF;
+  border: 1px solid #EEE5EF;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(32, 48, 64, 0.04);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* Decorative background circle */
+
+.contact-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 130px;
+  height: 130px;
+  top: -65px;
+  right: -65px;
+  border-radius: 50%;
+  background: #F7F3F8;
+
+  transition:
+    transform 0.45s ease,
+    background 0.45s ease;
+}
+
+/* Bottom accent line */
+
+.contact-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: #702070;
+  transition: width 0.4s ease;
+}
+
+/* Card hover */
+
+.contact-card:hover {
+  transform: translateY(-9px);
+  border-color: #DCC6DF;
+  box-shadow: 0 18px 38px rgba(112, 32, 112, 0.11);
+}
+
+.contact-card:hover::before {
+  transform: scale(2);
+  background: #F2E8F3;
+}
+
+.contact-card:hover::after {
+  width: 100%;
+}
+
+/* Contact icon */
+
+.contact-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 22px;
+  border-radius: 16px;
+  background: #F7F3F8;
+  color: #702070;
+  font-size: 26px;
+
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.contact-card:hover .contact-icon {
+  background: #702070;
+  color: #FFFFFF;
+  transform: rotate(-8deg) scale(1.08);
+}
+
+/* Card heading */
+
+.contact-card h3 {
+  position: relative;
+  color: #203040;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  transition: color 0.3s ease;
+}
+
+.contact-card:hover h3 {
+  color: #702070;
+}
+
+/* Contact description */
+
+.contact-card p {
+  position: relative;
+  color: #737D88;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 0 18px;
+  overflow-wrap: anywhere;
+}
+
+/* Email heading */
+
+.contact-card h4 {
+  position: relative;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  margin: 0 0 12px;
+}
+
+/* Links */
+
+.contact-card .text-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #702070;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition:
+    gap 0.3s ease,
+    color 0.3s ease;
+}
+
+.contact-card .text-link:hover {
+  color: #4E164E;
+  gap: 11px;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .contact-card {
+    padding: 24px 22px;
+    border-radius: 16px;
+  }
+
+  .contact-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 23px;
+    margin-bottom: 18px;
+  }
+
+  .contact-card h3 {
+    font-size: 17px;
+  }
+
+  .contact-card p {
+    font-size: 13px;
+  }
+
+  .contact-card .text-link {
+    font-size: 13px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-card,
+  .contact-card::before,
+  .contact-card::after,
+  .contact-icon,
+  .contact-card h3,
+  .contact-card .text-link {
+    transition: none;
+  }
+
+  .contact-card:hover {
+    transform: none;
+  }
+}
+
+
+/* ALIGN ALL CONTACT CARD LINKS */
+
+.contact-grid {
+  align-items: stretch;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Push all purple links to the same bottom position */
+
+.contact-card .text-link {
+  margin-top: auto;
+  padding-top: 24px;
+  align-self: flex-start;
+}
+
+/* Keep cards equal in height */
+
+.contact-card {
+  min-height: 100%;
+}
