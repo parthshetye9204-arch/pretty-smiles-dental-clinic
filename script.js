@@ -405,3 +405,145 @@ function showFormStatus(message, isError) {
     : "#267a43";
 
 }
+
+
+// TESTIMONIAL SLIDER
+
+const reviews = [
+  {
+    name: "Ameya Gharat",
+    rating: 5,
+    text: "It would be an honor to share a positive experience regarding your recent dental visit. The care provided was exceptionally professional and attentive. Every aspect of the appointment was handled with great precision and kindness. I felt very comfortable and well-informed throughout the entire process. I truly appreciate the excellent service and the positive impact it has had on my oral health."
+  },
+  {
+    name: "Namita Gadge",
+    rating: 5,
+    text: "Dr. Pranita is an excellent dentist—polite, professional, and very clear in her explanations. She made the whole process smooth and comfortable, from scans to treatment planning. Highly recommend Pretty Smiles Dental Clinic for quality care!"
+  },
+  {
+    name: "Purva Bhoyar",
+    rating: 5,
+    text: "The Clinic offers excellent hospitality.The doctor is attentive, patient, and skilled. The environment feels warm and comfortable, making dental visits stress-free. Truly a great experience every time."
+  }
+];
+
+const slider = document.getElementById("testimonialSlider");
+
+if (slider && reviews.length > 0) {
+  const card = document.getElementById("testimonialCard");
+  const reviewText = document.getElementById("reviewText");
+  const reviewName = document.getElementById("reviewName");
+  const reviewStars = document.getElementById("reviewStars");
+  const reviewInitial = document.getElementById("reviewInitial");
+  const dotsContainer = document.getElementById("testimonialDots");
+  const prevButton = document.getElementById("prevReview");
+  const nextButton = document.getElementById("nextReview");
+
+  let currentReview = 0;
+  let sliderInterval;
+  let isPaused = false;
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  function showReview(index) {
+    currentReview = (index + reviews.length) % reviews.length;
+
+    const review = reviews[currentReview];
+
+    card.classList.add("fade-out");
+
+    window.setTimeout(() => {
+      reviewText.textContent = review.text;
+      reviewName.textContent = review.name;
+      reviewStars.textContent = "★".repeat(
+        Math.max(0, Math.min(5, review.rating))
+      );
+      reviewInitial.textContent =
+        review.name.trim().charAt(0).toUpperCase();
+
+      document.querySelectorAll(".testimonial-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === currentReview);
+        dot.setAttribute(
+          "aria-current",
+          i === currentReview ? "true" : "false"
+        );
+      });
+
+      card.classList.remove("fade-out");
+    }, reducedMotion ? 0 : 350);
+  }
+
+  reviews.forEach((review, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "testimonial-dot";
+    dot.setAttribute("aria-label", `Show review ${index + 1}`);
+
+    dot.addEventListener("click", () => {
+      showReview(index);
+      restartSlider();
+    });
+
+    dotsContainer.appendChild(dot);
+  });
+
+  function nextReview() {
+    showReview(currentReview + 1);
+  }
+
+  function previousReview() {
+    showReview(currentReview - 1);
+  }
+
+  function startSlider() {
+    clearInterval(sliderInterval);
+
+    if (!isPaused && !document.hidden &&
+        !reducedMotion && reviews.length > 1) {
+      sliderInterval = setInterval(nextReview, 5000);
+    }
+  }
+
+  function restartSlider() {
+    startSlider();
+  }
+
+  nextButton.addEventListener("click", () => {
+    nextReview();
+    restartSlider();
+  });
+
+  prevButton.addEventListener("click", () => {
+    previousReview();
+    restartSlider();
+  });
+
+  slider.addEventListener("mouseenter", () => {
+    isPaused = true;
+    clearInterval(sliderInterval);
+  });
+
+  slider.addEventListener("mouseleave", () => {
+    isPaused = false;
+    startSlider();
+  });
+
+  slider.addEventListener("focusin", () => {
+    isPaused = true;
+    clearInterval(sliderInterval);
+  });
+
+  slider.addEventListener("focusout", (event) => {
+    if (!slider.contains(event.relatedTarget)) {
+      isPaused = false;
+      startSlider();
+    }
+  });
+
+  document.addEventListener("visibilitychange", startSlider);
+
+  showReview(0);
+  startSlider();
+}
